@@ -1,94 +1,121 @@
-# Farhan Mahmood N: Portfolio Website
+<div align="center">
 
-Personal portfolio of **Farhan Mahmood N**, a full-stack developer working with Python, Django, React, and event-driven microservices, with a focus on IoT systems and AI-powered tools.
+# ⚽ Ultimate Portfolio — a FIFA-style Astro template
 
-Live site: [farhanmn.site](https://farhanmn.site)
+**Turn your developer portfolio into a player card.**
+Pick your position, set your ratings, and let recruiters scout you like a first-round transfer.
 
-A fast, static, dark-themed portfolio built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com). It showcases projects, technical writing, skills, and a contact form, and ships as plain HTML with zero client-side framework runtime.
+`OVR 90` · `ST: Full-Stack` · `Astro 7` · `Tailwind 4` · `0 kB framework JS`
 
-## Features
+</div>
 
-- **Projects showcase** with category filters (Web, App, IoT, Other), live demo and source links, and featured badges
-- **Technical blog section** linking to long-form articles on Medium covering algorithms, SQL, and data structures
-- **Skills and journey** sections summarizing the stack and career timeline
-- **Contact form** with name, email, optional phone and LinkedIn, and a message field
-- **Live availability badge** ("Open to Work" / "Not available") updated without a redeploy
-- **SEO basics included**: canonical URL, Open Graph and Twitter card tags, `schema.org` Person JSON-LD, sitemap, and `robots.txt`
-- **Accessible**: skip-to-content link, semantic landmarks, `aria-live` status messages, labelled form fields
-- **Responsive** layout from phone to widescreen, with optimized images (WebP)
+---
 
-## Tech Stack
+## 🎮 Starting XI (Features)
 
-| Layer          | Technology                                   |
-| -------------- | -------------------------------------------- |
-| Framework      | Astro 7 (static output)                      |
-| Styling        | Tailwind CSS 4 via `@tailwindcss/vite`       |
-| Fonts          | Archivo Black, Inter (Google Fonts)          |
-| SEO            | `@astrojs/sitemap`, JSON-LD, Open Graph      |
-| Runtime        | Node.js 22.19 or newer                       |
+| Game mode            | What it is on the page                                                        |
+| -------------------- | ----------------------------------------------------------------------------- |
+| **Player Card**      | Gold-and-volt Ultimate-Team-style card with overall rating, position and 6 stats |
+| **Career Mode**      | Your About section with interests as "player traits"                          |
+| **Attributes**       | Stat bars (1–99) plus your tech stack grouped by role                         |
+| **Match Highlights** | Project cards with category filters, featured badges, live and source links   |
+| **News Feed**        | Blog or article cards that link out to your posts                             |
+| **Transfer Window**  | Contact form ("Send Offer") with a mailto fallback, no backend required       |
+| **Bottom menu bar**  | Game-console style nav with scroll-spy highlighting                           |
+| **Availability**     | "Open to Transfers" badge, optionally live-updated from a JSON URL            |
 
-## Project Structure
+Also included: SEO tags, Open Graph, `schema.org` Person JSON-LD, sitemap, `robots.txt`, skip link, `aria-live` form status, and reduced-motion support.
 
-```text
-portfolio-astro-aug-2026/
-├── public/                  Static assets served as-is (favicon, robots.txt)
-├── src/
-│   ├── assets/              Optimized images (avatar)
-│   ├── components/          Page sections: Hero, Nav, Projects, Blog, Skills, Journey, Contact
-│   ├── data/
-│   │   ├── projects.ts      Portfolio projects (typed `Project` list)
-│   │   └── blog.ts          Blog post links and summaries (typed `BlogPost` list)
-│   ├── layouts/Layout.astro SEO head, JSON-LD, availability loader
-│   ├── pages/index.astro    Single-page entry point
-│   ├── styles/global.css    Tailwind entry and theme tokens
-│   └── config.ts            External status URL (GitHub Gist)
-├── astro.config.mjs         Site URL, sitemap and Tailwind integration
-└── package.json
-```
+## 🚀 Kick Off
 
-## Getting Started
-
-Requirements: Node.js `>=22.19.0` and npm.
+Requirements: Node.js `>=22.12` and npm.
 
 ```sh
-# Install dependencies
+git clone https://github.com/<you>/<your-fork>.git
+cd <your-fork>
 npm install
-
-# Start the dev server at http://localhost:4321
-npm run dev
-
-# Build the production site into ./dist
-npm run build
-
-# Preview the production build locally
-npm run preview
+npm run dev        # http://localhost:4321
 ```
 
-## Updating Content
+| Command           | Action                                  |
+| ----------------- | --------------------------------------- |
+| `npm run dev`     | Start the dev server                    |
+| `npm run build`   | Build the static site into `./dist`     |
+| `npm run preview` | Preview the production build locally    |
 
-- **Projects**: edit the `projects` array in [`src/data/projects.ts`](src/data/projects.ts). Each entry has `id`, `title`, `description`, `image`, `tags`, `category` (`web`, `app`, `iot`, or `other`), and optional `demoUrl`, `codeUrl`, and `featured`.
-- **Blog posts**: edit the `blogPosts` array in [`src/data/blog.ts`](src/data/blog.ts). Each entry has `id`, `title`, `url`, `category`, `date`, `readTime`, and `summary`.
-- **Availability status**: update the JSON file in the GitHub Gist referenced by [`src/config.ts`](src/config.ts). Changes appear on the live site without a rebuild:
+## 🧢 Sign Your Player (Customize in 5 steps)
 
-  ```json
-  { "openToWork": true, "message": "Open to Work" }
-  ```
+Everything personal lives in **three data files**. You should not need to touch a component.
 
-- **Contact form**: submissions are sent as JSON (`name`, `email`, `phone`, `linkedin`, `message`) to the endpoint configured in [`src/components/ContactSection.astro`](src/components/ContactSection.astro).
+1. **Profile** → [`src/data/profile.ts`](src/data/profile.ts)
+   Name, position, club, tagline, rotating roles, the six card stats, about text, interests, skill groups, social links, contact details, SEO and section titles.
+2. **Projects** → [`src/data/projects.ts`](src/data/projects.ts)
+   Each entry: `id`, `title`, `description`, `image`, `tags`, `category` (`web` · `app` · `iot` · `other`), optional `demoUrl`, `codeUrl`, `featured`, `priority`, `date`.
+3. **Blog** → [`src/data/blog.ts`](src/data/blog.ts)
+   Each entry: `id`, `title`, `url`, `category`, `date`, `readTime`, `summary`.
+4. **Avatar** → replace [`src/assets/avatar.png`](src/assets/avatar.png) with a square photo or illustration (1024×1024 works well), and swap [`public/favicon.png`](public/favicon.png).
+5. **Site URL** → set `site` in [`astro.config.mjs`](astro.config.mjs) and the `Sitemap:` line in [`public/robots.txt`](public/robots.txt).
 
-## Deployment
+### Tips
 
-The site is built as static files (`npm run build` outputs to `dist/`) and can be deployed to any static host such as Vercel, Netlify, or Cloudflare Pages. Set the production URL in `site` inside [`astro.config.mjs`](astro.config.mjs) so the canonical links, Open Graph URLs, and sitemap are correct.
+- **Overall rating** is the average of your six stats. Set `overall` in `profile.ts` to override it.
+- **Stat labels** are three letters on the card (`FRN`, `BCK`…). Rename them to fit your role: a designer might use `UIX`, `BRD`, `MOT`.
+- **Hide a section** by deleting its line in [`src/pages/index.astro`](src/pages/index.astro) and its entry in [`Nav.astro`](src/components/Nav.astro).
+- **Colors** are theme tokens in [`src/styles/global.css`](src/styles/global.css) (`--color-volt` is the card and accent colour). Change it once, the whole kit updates.
+- **Rotating roles** under your name expect exactly 3 entries.
 
-## SEO and Metadata
+### Optional: live availability badge
 
-- Unique `<title>` and meta description per page, set in [`Layout.astro`](src/layouts/Layout.astro)
-- Canonical URL, Open Graph, and Twitter card tags
-- `Person` JSON-LD with name, job title, `sameAs` profile links, and `knowsAbout` skills
-- `sitemap-index.xml` generated at build time and referenced from [`public/robots.txt`](public/robots.txt)
+Host a JSON file anywhere (a GitHub Gist raw URL works well) and put its URL in `availability.statusUrl`:
 
-## Contact
+```json
+{ "openToWork": true, "message": "Open to Transfers" }
+```
 
-- Email: [fmahmoodn@gmail.com](mailto:fmahmoodn@gmail.com)
-- LinkedIn: [linkedin.com/in/farhan-mahmood-n](https://www.linkedin.com/in/farhan-mahmood-n/)
-- GitHub: [github.com/MrLionByte](https://github.com/MrLionByte)
+The badge updates on page load with no redeploy. Leave `statusUrl` empty to disable.
+
+### Optional: contact form endpoint
+
+By default **Send Offer** opens the visitor's mail client addressed to `contact.email`. To post to your own backend instead, set `contact.formEndpoint`. The form sends JSON: `name`, `email`, `phone`, `linkedin`, `message`.
+
+## 🏟️ Stadium Layout (Project Structure)
+
+```text
+├── public/                  Static assets (favicon, robots.txt)
+├── src/
+│   ├── assets/              Avatar image
+│   ├── components/          Hero (player card), Nav, Journey, Skills,
+│   │                        ProjectsSection, BlogSection, ContactSection, Section
+│   ├── data/
+│   │   ├── profile.ts       ⭐ Your player profile
+│   │   ├── projects.ts      Match highlights
+│   │   └── blog.ts          News feed
+│   ├── layouts/Layout.astro SEO head, JSON-LD, availability loader
+│   ├── pages/index.astro    Single-page entry point
+│   └── styles/global.css    Tailwind theme tokens and player-card styles
+├── astro.config.mjs         Site URL, sitemap and Tailwind integration
+└── wrangler.jsonc           Cloudflare deploy config
+```
+
+## 🏆 Full Time (Deployment)
+
+The build is plain static HTML, so it deploys to anything: Cloudflare Pages, Vercel, Netlify or GitHub Pages. This repo ships a [`wrangler.jsonc`](wrangler.jsonc) for Cloudflare. Remember to set your production URL in `astro.config.mjs` so canonical links, Open Graph URLs and the sitemap are correct.
+
+## 🛠️ Tech Stack
+
+| Layer     | Technology                                 |
+| --------- | ------------------------------------------ |
+| Framework | Astro 7 (static output)                    |
+| Styling   | Tailwind CSS 4 via `@tailwindcss/vite`     |
+| Fonts     | Archivo Black, Inter (Google Fonts)        |
+| SEO       | `@astrojs/sitemap`, JSON-LD, Open Graph    |
+
+## 👤 Created by
+
+**Farhan Mahmood** · [LinkedIn](https://www.linkedin.com/in/farhan-mahmood-n/)
+
+## 📜 License
+
+Use it, fork it, make it yours. Please keep the footer credit, and a star on the repo is a nice assist. ⭐
+
+*This is an unofficial fan-style design. It is not affiliated with or endorsed by EA SPORTS, FIFA, Konami or eFootball.*

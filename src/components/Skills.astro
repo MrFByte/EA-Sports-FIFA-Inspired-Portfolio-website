@@ -1,17 +1,27 @@
 ---
 import Section from './Section.astro';
+import { profile } from '../data/profile';
 
-const skillGroups = [
-  { category: 'Backend', items: ['Python', 'Django', 'DRF', 'JWT Auth', 'Django Channels', 'Celery', 'FastAPI'] },
-  { category: 'Frontend', items: ['React', 'Redux', 'Tailwind CSS', 'Bootstrap'] },
-  { category: 'Database & Messaging', items: ['PostgreSQL', 'MongoDB', 'Kafka', 'Redis', 'Firebase'] },
-  { category: 'DevOps / Cloud', items: ['Docker', 'Kubernetes', 'AWS (EC2, S3)', 'GCP', 'CI/CD'] },
-  { category: 'IoT / Embedded', items: ['Arduino', 'NodeMCU', 'ESP32', 'Embedded C'] },
-  { category: 'Tools', items: ['Git', 'Nginx', 'Postman', 'Figma'] },
-];
+const { skillGroups, stats } = profile;
 ---
 
-<Section id="skills" index="02" title="Skills" subtitle="The stack I reach for, grouped by where it fits">
+<Section id="skills" index="02" title={profile.sections.skills.title} subtitle={profile.sections.skills.subtitle}>
+  <div class="mb-8 grid gap-x-10 gap-y-4 sm:grid-cols-2">
+    {
+      stats.map((stat) => (
+        <div>
+          <div class="mb-1 flex items-baseline justify-between font-display text-xs uppercase tracking-widest">
+            <span class="text-chalk">{stat.name}</span>
+            <span class="text-volt">{stat.value}</span>
+          </div>
+          <div class="h-2 bg-ink/70" role="img" aria-label={`${stat.name}: ${stat.value} out of 99`}>
+            <div class="h-full bg-gradient-to-r from-signal to-volt" style={`width:${stat.value}%`} />
+          </div>
+        </div>
+      ))
+    }
+  </div>
+
   <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
     {
       skillGroups.map((group) => (

@@ -1,13 +1,18 @@
 ---
 import { Image } from 'astro:assets';
 import avatar from '../assets/avatar.png';
+import { profile, fullName, overall } from '../data/profile';
 
-const socials = [
-  { label: 'GitHub', href: 'https://github.com/MrLionByte', icon: 'M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/farhan-mahmood-n/', icon: 'M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6ZM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z' },
-  { label: 'X (Twitter)', href: 'https://x.com/Farhanmn0', icon: 'M4 4l16 16M20 4 4 20' },
-  { label: 'LeetCode', href: 'https://leetcode.com/u/FARHANMN2000/', icon: 'M13 2 4 14h6l-1 8 9-12h-6l1-8Z' },
-];
+const icons: Record<string, string> = {
+  github: 'M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21',
+  linkedin: 'M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6ZM2 9h4v12H2zM4 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z',
+  x: 'M4 4l16 16M20 4 4 20',
+  website: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-9 9h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9Z',
+  youtube: 'M3 7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7Zm7 2v6l5-3-5-3Z',
+  email: 'm3 6 9 7 9-7M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z',
+};
+const socials = profile.socials.map((s) => ({ ...s, icon: icons[s.key] ?? icons.website }));
+const { stats } = profile;
 ---
 
 <section id="home" class="relative flex min-h-[90svh] items-center overflow-hidden px-4 pb-16 pt-28 sm:px-6 lg:px-12">
@@ -24,40 +29,37 @@ const socials = [
         class="inline-flex items-center gap-2 rounded-full border border-volt/30 bg-volt/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-volt"
       >
         <span class="h-1.5 w-1.5 rounded-full bg-volt" data-availability-dot></span>
-        <span data-availability-text aria-live="polite">Available for new opportunities</span>
+        <span data-availability-text aria-live="polite">{profile.availability.message}</span>
       </span>
 
       <h1 class="font-display text-5xl uppercase leading-[0.95] tracking-tight text-chalk sm:text-6xl md:text-7xl">
-        Farhan <br />
-        <span class="text-volt">Mahmood N</span>
+        {profile.firstName} <br />
+        <span class="text-volt">{profile.lastName}</span>
       </h1>
 
       <p class="font-display text-lg uppercase tracking-wide text-fog sm:text-xl">
-        <span class="sr-only">Full-Stack Developer, IoT Enthusiast, Problem Solver</span>
-        <span class="relative inline-block h-[1.4em] min-w-[17ch] align-bottom" aria-hidden="true">
-          <span class="role-cycle text-chalk" style="animation-delay:0s">Full-Stack Developer</span>
-          <span class="role-cycle text-chalk" style="animation-delay:3s">IoT Enthusiast</span>
-          <span class="role-cycle text-chalk" style="animation-delay:6s">Problem Solver</span>
+        <span class="sr-only">{profile.roles.join(', ')}</span>
+        <span class="relative inline-block h-[1.4em] align-bottom" style={`min-width:${Math.max(...profile.roles.map((r) => r.length))}ch`} aria-hidden="true">
+          {profile.roles.slice(0, 3).map((role, i) => (
+            <span class="role-cycle text-chalk" style={`animation-delay:${i * 3}s`}>{role}</span>
+          ))}
         </span>
       </p>
 
-      <p class="max-w-lg text-base leading-relaxed text-fog sm:text-lg">
-        Turning ideas into purposeful software — from Kafka-driven microservices to IoT systems that
-        touch the real world. Grounded in clarity, driven by curiosity.
-      </p>
+      <p class="max-w-lg text-base leading-relaxed text-fog sm:text-lg">{profile.tagline}</p>
 
       <div class="flex flex-wrap items-center justify-center gap-3 lg:justify-start">
         <a
           href="#projects"
           class="rounded-md bg-volt px-7 py-3 font-display text-sm uppercase tracking-widest text-ink shadow-[0_0_24px_rgba(200,255,61,0.25)] transition-transform hover:scale-[1.03]"
         >
-          View Work
+          View Highlights
         </a>
         <a
           href="#contact"
           class="rounded-md border border-fog/30 px-7 py-3 font-display text-sm uppercase tracking-widest text-chalk transition-colors hover:border-volt hover:text-volt"
         >
-          Contact
+          Make an Offer
         </a>
       </div>
 
@@ -92,41 +94,53 @@ const socials = [
     </div>
 
     <div class="order-1 flex justify-center pb-4 lg:order-2 lg:justify-end">
-      <div class="relative w-full max-w-sm border border-fog/10 bg-panel/60 p-3 sm:max-w-md">
-        <Image
-          src={avatar}
-          alt="Illustrated avatar of Farhan Mahmood N as a developer"
-          width={720}
-          height={720}
-          format="webp"
-          quality={82}
-          loading="eager"
-          fetchpriority="high"
-          class="h-auto w-full object-cover panel-clip-sm"
-        />
-        <div class="absolute -bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-fog/20 bg-ink px-4 py-1.5 shadow-lg">
-          <span class="h-1.5 w-1.5 rounded-full bg-volt"></span>
-          <span class="font-display text-[10px] uppercase tracking-widest text-chalk">Dev Mode: On</span>
+      <article class="player-card relative w-full max-w-[19rem] sm:max-w-sm" aria-label={`${fullName} player card, overall ${overall}`}>
+        <div class="player-card-inner">
+          <div class="flex items-start justify-between px-6 pt-6">
+            <div class="font-display leading-none text-ink">
+              <div class="text-6xl sm:text-7xl">{overall}</div>
+              <div class="mt-1 text-xl tracking-widest">{profile.position}</div>
+              <div class="mt-2 h-px w-10 bg-ink/40"></div>
+              <div class="mt-2 text-[10px] tracking-widest">{profile.nation}</div>
+            </div>
+            <Image
+              src={avatar}
+              alt={profile.avatarAlt}
+              width={420}
+              height={420}
+              format="webp"
+              quality={82}
+              loading="eager"
+              fetchpriority="high"
+              class="-mr-2 h-44 w-44 rounded-full object-cover shadow-[0_8px_24px_rgba(0,0,0,0.35)] ring-4 ring-ink/80 sm:h-52 sm:w-52"
+            />
+          </div>
+
+          <div class="mx-6 mt-4 border-b border-ink/30 pb-2 text-center">
+            <h2 class="font-display text-2xl uppercase tracking-wide text-ink">{profile.lastName}</h2>
+            <p class="text-[10px] font-bold uppercase tracking-widest text-ink/70">{profile.positionLong} · {profile.club}</p>
+          </div>
+
+          <ul class="mx-6 mt-3 grid grid-cols-2 gap-x-6 gap-y-1 pb-7 font-display text-ink">
+            {stats.map((stat) => (
+              <li class="flex items-baseline gap-2">
+                <span class="w-8 text-right text-lg">{stat.value}</span>
+                <span class="text-xs tracking-widest">{stat.label}</span>
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
+      </article>
     </div>
   </div>
 </section>
 
 <style>
+  /* Each role is visible for one slot; slots are staggered via animation-delay (3s each). */
   @keyframes role-cycle {
-    0%,
-    4% {
-      opacity: 0;
-    }
-    8%,
-    28% {
-      opacity: 1;
-    }
-    33%,
-    100% {
-      opacity: 0;
-    }
+    0% { opacity: 0; }
+    3%, 30% { opacity: 1; }
+    34%, 100% { opacity: 0; }
   }
 
   .role-cycle {

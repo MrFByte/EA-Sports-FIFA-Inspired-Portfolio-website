@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://farhanmn.site',
+  site: 'https://example.com',
   server: { host: true },
   integrations: [sitemap()],
   vite: {

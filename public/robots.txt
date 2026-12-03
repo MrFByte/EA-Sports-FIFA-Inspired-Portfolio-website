@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://farhanmn.site/sitemap-index.xml
+# Update to your production URL
+Sitemap: https://example.com/sitemap-index.xml

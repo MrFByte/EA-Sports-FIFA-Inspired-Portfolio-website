@@ -1,19 +1,15 @@
 ---
 import Section from './Section.astro';
+import { profile } from '../data/profile';
 import projects, { categoryLabels, type Project } from '../data/projects';
 
 const filters: { key: Project['category'] | 'all'; label: string }[] = [
   { key: 'all', label: 'All' },
-  { key: 'web', label: categoryLabels.web },
-  { key: 'app', label: categoryLabels.app },
-  { key: 'mini-web', label: categoryLabels['mini-web'] },
-  { key: 'iot', label: categoryLabels.iot },
-   { key: 'live-product', label: categoryLabels['live-product'] },
-  { key: 'other', label: categoryLabels.other },
+  ...(Object.keys(categoryLabels) as Project['category'][]).map((key) => ({ key, label: categoryLabels[key] })),
 ];
 ---
 
-<Section id="projects" index="03" title="Projects" subtitle="A selection of what I've shipped — web, mini web, live products, IoT and other builds">
+<Section id="projects" index="03" title={profile.sections.projects.title} subtitle={profile.sections.projects.subtitle}>
   <div class="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
     {
       filters.map((f, i) => (
@@ -81,7 +77,7 @@ const filters: { key: Project['category'] | 'all'; label: string }[] = [
   </div>
 
   <p id="project-empty" hidden class="py-10 text-center text-sm text-fog">
-    Nothing in this category yet — check back soon.
+    No highlights in this category yet — next match day is coming.
   </p>
 </Section>
 

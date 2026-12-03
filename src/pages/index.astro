@@ -6,6 +6,7 @@ import Journey from '../components/Journey.astro';
 import Skills from '../components/Skills.astro';
 import ProjectsSection from '../components/ProjectsSection.astro';
 import BlogSection from '../components/BlogSection.astro';
+import { fullName, creator } from '../data/profile';
 import ContactSection from '../components/ContactSection.astro';
 ---
 
@@ -19,7 +20,16 @@ import ContactSection from '../components/ContactSection.astro';
     <ContactSection />
 
     <footer class="px-4 pb-10 pt-4 text-center text-xs text-fog/70">
-      © {new Date().getFullYear()} Farhan Mahmood N.
+      © {new Date().getFullYear()} {fullName}. Full time.
+      <br />
+      Template created by
+      <a
+        href={creator.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-volt hover:underline"
+      >{creator.name}</a>
+      · <a href={creator.linkedin} target="_blank" rel="noopener noreferrer" class="hover:text-chalk hover:underline">LinkedIn</a>
     </footer>
   </main>
 

@@ -1,9 +1,10 @@
 ---
 import Section from './Section.astro';
+import { profile } from '../data/profile';
 import blogPosts from '../data/blog';
 ---
 
-<Section id="blog" index="04" title="Blog" subtitle="Notes on algorithms, databases and whatever I'm building">
+<Section id="blog" index="04" title={profile.sections.blog.title} subtitle={profile.sections.blog.subtitle}>
   <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
     {
       blogPosts.map((post) => (

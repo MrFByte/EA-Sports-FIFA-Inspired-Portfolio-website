@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { profile, fullName } from '../data/profile';
 
 interface Props {
   title?: string;
@@ -7,27 +8,22 @@ interface Props {
 }
 
 const {
-  title = 'Farhan Mahmood N — Full-Stack Developer',
-  description = 'Full-stack developer specializing in Python, Django, React and event-driven microservices. Building IoT systems, AI tooling and scalable web platforms.',
+  title = profile.site.title,
+  description = profile.site.description,
 } = Astro.props;
 
-const siteUrl = Astro.site ?? new URL('https://farhanmn.site');
+const siteUrl = Astro.site ?? new URL(profile.site.url);
 const canonicalURL = new URL(Astro.url.pathname, siteUrl);
 const ogImage = new URL('/favicon.png', siteUrl);
 
 const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: 'Farhan Mahmood N',
+  name: fullName,
   url: siteUrl.toString(),
-  jobTitle: 'Full-Stack Developer',
-  sameAs: [
-    'https://github.com/MrLionByte',
-    'https://www.linkedin.com/in/farhan-mahmood-n/',
-    'https://x.com/Farhanmn0',
-    'https://leetcode.com/u/FARHANMN2000/',
-  ],
-  knowsAbout: ['Python', 'Django', 'React', 'Microservices', 'IoT', 'Kafka', 'Docker', 'Kubernetes'],
+  jobTitle: profile.roles[0],
+  sameAs: profile.socials.map((s) => s.href),
+  knowsAbout: profile.site.keywords,
 };
 ---
 
@@ -84,10 +80,10 @@ const personJsonLd = {
 
     <slot />
 
-    <script>
-      import { STATUS_URL } from '../config';
+    <script define:vars={{ STATUS_URL: profile.availability.statusUrl }}>
 
       async function loadAvailability() {
+        if (!STATUS_URL) return;
         try {
           const controller = new AbortController();
           const timeout = setTimeout(() => controller.abort(), 4000);

@@ -78,3 +78,21 @@
     border-radius: 4px;
   }
 }
+
+/* ── Player card (FIFA Ultimate Team style) ───────────────── */
+@layer components {
+  .player-card {
+    filter: drop-shadow(0 0 28px rgba(200, 255, 61, 0.22));
+    transition: transform 0.3s ease;
+  }
+  .player-card:hover {
+    transform: translateY(-4px) rotate(-0.6deg);
+  }
+  .player-card-inner {
+    clip-path: polygon(10% 0, 90% 0, 100% 6%, 100% 86%, 50% 100%, 0 86%, 0 6%);
+    background:
+      radial-gradient(120% 70% at 30% 0%, rgba(255, 255, 255, 0.55), transparent 55%),
+      linear-gradient(160deg, #e9ffa6 0%, var(--color-volt) 45%, #7fb800 100%);
+    min-height: 26rem;
+  }
+}

@@ -1,13 +1,15 @@
 ---
 import Section from './Section.astro';
+import { profile } from '../data/profile';
 
+const { contact } = profile;
 const contactPoints = [
-  { label: 'Email', value: 'fmahmoodn@gmail.com', href: 'mailto:fmahmoodn@gmail.com' },
-  { label: 'Phone', value: '+91 70345 88564', href: 'tel:+917034588564' },
+  { label: 'Email', value: contact.email, href: `mailto:${contact.email}` },
+  ...(contact.phone ? [{ label: 'Phone', value: contact.phone, href: `tel:${contact.phone.replace(/[^+\d]/g, '')}` }] : []),
 ];
 ---
 
-<Section id="contact" index="05" title="Contact" subtitle="Have a project or a role in mind? Let's talk.">
+<Section id="contact" index="05" title={profile.sections.contact.title} subtitle={profile.sections.contact.subtitle}>
   <div class="grid gap-8 md:grid-cols-5">
     <div class="space-y-4 md:col-span-2">
       {
@@ -59,7 +61,7 @@ const contactPoints = [
             name="phone"
             type="tel"
             autocomplete="tel"
-            placeholder="+91 1234567890"
+            placeholder="+1 555 010 0000"
             class="w-full rounded-md border border-fog/20 bg-panel px-4 py-3 text-chalk outline-none transition-colors focus:border-volt"
           />
         </div>
@@ -95,14 +97,13 @@ const contactPoints = [
         type="submit"
         class="w-full rounded-md bg-volt py-3 font-display text-sm uppercase tracking-widest text-ink shadow-[0_0_20px_rgba(200,255,61,0.2)] transition-opacity disabled:opacity-60"
       >
-        Send Message
+        Send Offer
       </button>
     </form>
   </div>
 </Section>
 
-<script>
-  const CONTACT_ENDPOINT = 'https://portfolio-contact-link.vercel.app/api/discord-contact';
+<script define:vars={{ CONTACT_ENDPOINT: contact.formEndpoint, CONTACT_EMAIL: contact.email }}>
 
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   const status = document.getElementById('contact-status');
@@ -113,6 +114,13 @@ const contactPoints = [
     if (!status || !submitButton) return;
 
     const data = Object.fromEntries(new FormData(form).entries());
+
+    if (!CONTACT_ENDPOINT) {
+      const subject = encodeURIComponent(`Offer from ${data.name}`);
+      const body = encodeURIComponent(`${data.message}\n\n— ${data.name} (${data.email})`);
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+      return;
+    }
 
     submitButton.disabled = true;
     status.hidden = false;
@@ -128,11 +136,11 @@ const contactPoints = [
 
       if (!response.ok) throw new Error('Request failed');
 
-      status.textContent = "Message sent — I'll get back to you soon.";
+      status.textContent = "Offer received — I'll get back to you soon.";
       status.className = 'text-sm font-medium text-volt';
       form.reset();
     } catch {
-      status.textContent = 'Could not send right now — please email fmahmoodn@gmail.com instead.';
+      status.textContent = `Could not send right now — please email ${CONTACT_EMAIL} instead.`;
       status.className = 'text-sm font-medium text-red-400';
     } finally {
       submitButton.disabled = false;

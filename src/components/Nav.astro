@@ -1,4 +1,6 @@
 ---
+import { profile } from '../data/profile';
+
 interface NavItem {
   id: string;
   label: string;
@@ -7,11 +9,11 @@ interface NavItem {
 
 const items: NavItem[] = [
   { id: 'home', label: 'Home', icon: 'M3 11.5 12 4l9 7.5M5 9.5V20h5v-6h4v6h5V9.5' },
-  { id: 'journey', label: 'Journey', icon: 'M12 3a9 9 0 1 0 .001 18.001A9 9 0 0 0 12 3Zm3.5 5.5-2 4.5-4.5 2 2-4.5 4.5-2Z' },
-  { id: 'skills', label: 'Skills', icon: 'M13 2 4 14h6l-1 8 9-12h-6l1-8Z' },
-  { id: 'projects', label: 'Projects', icon: 'M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z' },
-  { id: 'blog', label: 'Blog', icon: 'M6 2h9l5 5v15H6V2Zm9 0v5h5M9 13h6M9 17h6M9 9h2' },
-  { id: 'contact', label: 'Contact', icon: 'm3 6 9 7 9-7M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z' },
+  { id: 'career', label: 'Career', icon: 'M12 3a9 9 0 1 0 .001 18.001A9 9 0 0 0 12 3Zm3.5 5.5-2 4.5-4.5 2 2-4.5 4.5-2Z' },
+  { id: 'skills', label: 'Stats', icon: 'M13 2 4 14h6l-1 8 9-12h-6l1-8Z' },
+  { id: 'projects', label: 'Matches', icon: 'M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z' },
+  { id: 'blog', label: 'News', icon: 'M6 2h9l5 5v15H6V2Zm9 0v5h5M9 13h6M9 17h6M9 9h2' },
+  { id: 'contact', label: 'Transfers', icon: 'm3 6 9 7 9-7M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z' },
 ];
 ---
 
@@ -25,7 +27,7 @@ const items: NavItem[] = [
       aria-hidden="true"
       class="hidden shrink-0 items-center justify-center border-r border-fog/15 bg-volt/10 px-5 sm:flex"
     >
-      <span class="font-display text-sm tracking-widest text-volt">FM</span>
+      <span class="font-display text-sm tracking-widest text-volt">{profile.initials}</span>
     </div>
 
     <ul class="flex flex-1 list-none items-stretch overflow-x-auto custom-scrollbar">
@@ -68,7 +70,7 @@ const items: NavItem[] = [
       class="hidden shrink-0 items-center gap-2 border-l border-fog/15 bg-ink px-5 sm:flex"
     >
       <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-volt" data-availability-dot></span>
-      <span class="font-display text-[10px] uppercase tracking-widest text-fog" data-availability-text>Open to Work</span>
+      <span class="font-display text-[10px] uppercase tracking-widest text-fog" data-availability-text>{profile.availability.message}</span>
     </div>
   </div>
 </nav>

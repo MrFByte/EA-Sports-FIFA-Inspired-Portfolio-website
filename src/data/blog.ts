@@ -8,16 +8,35 @@ export interface BlogPost {
   summary: string;
 }
 
-/**
- * Blog posts are served from the same GitHub Gist as the projects, so they can be edited
- * without a code change. Fetched at build time, so the cards are present in the static HTML.
- * Edit: https://gist.github.com/MrFByte/f8d4d8b982258cdc1097a0af05c3550d (blogs.json)
- */
-const BLOGS_URL = 'https://gist.githubusercontent.com/MrFByte/f8d4d8b982258cdc1097a0af05c3550d/raw/blogs.json';
-
-const response = await fetch(BLOGS_URL);
-if (!response.ok) throw new Error(`Failed to load blog posts from gist: ${response.status}`);
-
-const blogPosts: BlogPost[] = await response.json();
+/** News Feed entries. Replace with links to your own articles. */
+const blogPosts: BlogPost[] = [
+  {
+    id: 1,
+    title: 'Sample Post: Building a Scalable API',
+    url: 'https://example.com/blog/scalable-api',
+    category: 'Backend',
+    date: 'Jan 10, 2026',
+    readTime: '6 min read',
+    summary: 'A short summary of what the reader will learn. Two lines is plenty.',
+  },
+  {
+    id: 2,
+    title: 'Sample Post: Lessons From My First Open Source PR',
+    url: 'https://example.com/blog/first-pr',
+    category: 'Career',
+    date: 'Feb 02, 2026',
+    readTime: '4 min read',
+    summary: 'Swap this for something you actually wrote, or delete the section in index.astro.',
+  },
+  {
+    id: 3,
+    title: 'Sample Post: Tactics for Faster Frontends',
+    url: 'https://example.com/blog/fast-frontends',
+    category: 'Frontend',
+    date: 'Mar 18, 2026',
+    readTime: '5 min read',
+    summary: 'Keep titles punchy. They are rendered in uppercase like a match headline.',
+  },
+];
 
 export default blogPosts;
